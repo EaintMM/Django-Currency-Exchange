@@ -1,5 +1,6 @@
 from django.shortcuts import render
 from .forms import CurrencyExchangeForm
+from .utils import convert_currency
 
 # Create your views here.
 
@@ -12,7 +13,8 @@ def home(request):
             amount = form.cleaned_data["amount"]
             from_currency = form.cleaned_data["from_currency"]
             to_currency = form.cleaned_data["to_currency"]
-            result = f"You entered {amount} {from_currency} → {to_currency}"
+            converted_amount = convert_currency(amount, from_currency, to_currency)
+            result = (f"{amount} {from_currency} = " f"{converted_amount:.2f} {to_currency}")
     else:
         form = CurrencyExchangeForm()
     
