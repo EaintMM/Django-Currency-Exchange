@@ -1,15 +1,39 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Currency Exchange</title>
-</head>
-<body>
+{% extends "base.html" %}
 
-    <h1> {{ title }} </h1>
+{% block title %}
+Home
+{% endblock %}
 
-    <p> {{ message }} </p>
+{% block content %}
 
-    <button>Start Converting</button>
+<h1>{{ title }}</h1>
 
-</body>
-</html>
+<p>{{ message }}</p>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Convert
+    </button>
+
+</form>
+{% if result %}
+
+<hr>
+
+<h3>Result</h3>
+
+<p>{{ result }}</p>
+
+{% endif %}
+
+<p>Developer: {{ developer }}</p>
+
+<p>Year: {{ year }}</p>
+
+
+{% endblock %}

@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>{% block title %}Currency Exchange{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'exchange/style.css' %}">
+</head>
+
+<body>
+
+    <header>
+        <h2>Currency Exchange Service</h2>
+        <nav>
+        <a href="{% url 'home' %}">Home</a> |
+        <a href="#">Convert</a> |
+        <a href="#">History</a>
+    </nav>
+        <hr>
+    </header>
+    <main>
+        {% block content %}
+    {% endblock %}
+    </main>
+
+    <footer>
+        © 2026 Eaint Myint Mon
+    </footer>
+
+</body>
+
+</html>

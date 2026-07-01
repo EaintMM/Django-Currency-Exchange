@@ -1,11 +1,27 @@
 from django.shortcuts import render
-
+from .forms import CurrencyExchangeForm
 
 # Create your views here.
 
 def home(request):
+    result = None
+    if request.method == "POST":
+        form = CurrencyExchangeForm(request.POST)
+        
+        if form.is_valid():
+            amount = form.cleaned_data["amount"]
+            from_currency = form.cleaned_data["from_currency"]
+            to_currency = form.cleaned_data["to_currency"]
+            result = f"You entered {amount} {from_currency} → {to_currency}"
+    else:
+        form = CurrencyExchangeForm()
+    
     context = {
         "title": "Currency Exchange Service",
-        "message": "Welcome! Convert currencies easily with Django."
+        "message": "Welcome! Convert currencies easily with Django.",
+        "developer": "Myint Mon",
+        "year": 2026,
+        "form": form,
+        "result": result,
     }
     return render(request, "home.html", context)
