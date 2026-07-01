@@ -23,11 +23,11 @@ EXCHANGE_RATES = {
 def convert_currency(amount, from_currency, to_currency):
 
     if from_currency == to_currency:
-        return amount
+        return Decimal("1.0"), amount
 
     rate = EXCHANGE_RATES.get((from_currency, to_currency))
 
     if rate is None:
         raise ValueError("Exchange rate not found.")
 
-    return amount * rate
+    return rate, amount * rate
